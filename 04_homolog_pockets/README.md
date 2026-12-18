@@ -1,7 +1,7 @@
 # Stage 4: homolog pockets
 
 **Builds** the pockets of homologous proteins that are not targets themselves. They are part of the actives of
-set 3 (written by stage 5); sets 1 and 2 do not use them.
+set 3 (written by stage 7); sets 1 and 2 do not use them.
 
 A homolog pocket is the reference pocket of a target, carried by a sequence alignment onto a similar protein and
 then read in the structures of that protein:
@@ -31,11 +31,11 @@ so the set can be restricted afterwards.
                                 and around the same ligands in           same_ligand_pockets.tsv ...
                                 unrelated proteins
     06_tough_m1/                the published TOUGH-M1 set            -> tough_m1_pockets.tsv, tough_m1_pairs.tsv.gz
-    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1.tsv.gz ... set5.tsv.gz
+    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1, 2, 3, set4_*, set5
                                 decoys
-    Each stage reads only the final files of the stages before it. See ../README.md.
+    Stages are run in this order; a stage reads tables of the stages before it. See ../README.md.
 
-**Run** (from `benchmark_v2/`): `./04_homolog_pockets/run.sh <version> [processes]`   (needs `mmseqs` on the PATH;
+**Run** (from the repository root): `./04_homolog_pockets/run.sh <version> [processes]`   (needs `mmseqs` on the PATH;
 about 1 minute once the structures are downloaded, about 15 minutes with the download; log in `run.log`)
 
 | File | Content |

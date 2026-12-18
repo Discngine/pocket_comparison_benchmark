@@ -27,10 +27,11 @@ Rules
                 and Smith-Waterman E-value of the two chain sequences > 0.001 (statistic of 03_target_pairs step 4).
                 Only sites with at least one active site are in the set.
   decoy targets of a site on protein P: the targets D (other than P) that
-                - are unrelated to P: label 'decoy' in target_pairs.tsv if P is a target; else no shared ECOD X group
-                  and E-value of the site's chain against D's sequence > 0.001;
-                - hold no component that is the same ligand in their own pocket;
-                - are not the protein of one of the site's active sites.
+                - are unrelated to P: no ECOD X group shared by the site's domain and D's pocket domain, and label 'decoy'
+                  in target_pairs.tsv if P is a target, else E-value of the site's chain against D's sequence > 0.001;
+                - are unrelated in the same way to the protein of every active site of the site (so that a relative
+                  of an active is not a decoy);
+                - hold no component that is the same ligand in their own pocket.
   decoy pockets of a target: its ligand pockets with at least MIN_IN_TARGET_POCKET of the residues inside its pocket.
 Usage: 5_sites.py [processes]
 """
@@ -156,18 +157,18 @@ def main():
     need = sorted({(seq[S.entity[s]], d) for s in in_set if S.protein[s] not in tx for d in targets if not (X(S.loc[s]) & tx[d])})
     with Pool(n_proc) as pool:
         ev2 = dict(zip(need, pool.map(evalue, [(a, uniprot_sequence(d)) for a, d in need], chunksize=200)))
+    xs = {s: X(S.loc[s]) for s in in_set}
+
+    def unrelated(s, d):                                    # site s (on its protein) and target d
+        if S.protein[s] == d or xs[s] & tx[d]:
+            return False
+        return (S.protein[s], d) in decoy_label if S.protein[s] in tx else ev2[(seq[S.entity[s]], d)] > seqsim.EVALUE
+
     rows = []
     for s in in_set:
-        r = S.loc[s]
-        holders = {S.protein[a] for a in actives_of[s]}
+        ligands = set(same[S.comp[s]])
         for d in targets:
-            if d == r.protein or d in holders or held.get(d, set()) & set(same[r.comp]):
-                continue
-            if r.protein in tx:
-                ok = (r.protein, d) in decoy_label
-            else:
-                ok = not (X(r) & tx[d]) and ev2[(seq[r.entity], d)] > seqsim.EVALUE
-            if ok:
+            if not (held.get(d, set()) & ligands) and unrelated(s, d) and all(unrelated(a, d) for a in actives_of[s]):
                 rows.append((s, d))
     DT = pd.DataFrame(rows, columns=["site", "decoy_target"])
     DT.to_csv(f"{HERE}/same_ligand_decoy_targets.tsv", sep="\t", index=False)

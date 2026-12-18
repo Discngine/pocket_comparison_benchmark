@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stage 6 of the benchmark: the published TOUGH-M1 data set in the file formats of this benchmark (set 5).
-# Run from benchmark_v2/:  ./06_tough_m1/run.sh <version> [processes]     (see 06_tough_m1/README.md)
+# Run from the repository root:  ./06_tough_m1/run.sh <version> [processes]     (see 06_tough_m1/README.md)
 # Input: none from the other stages; the published files are downloaded into cache/tough_m1/ if absent.
 # Output: 06_tough_m1/tough_m1_pockets.tsv, tough_m1_pairs.tsv.gz; the structures in structures_tough_m1/.
 set -euo pipefail

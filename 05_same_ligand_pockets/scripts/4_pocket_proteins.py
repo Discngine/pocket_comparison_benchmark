@@ -34,7 +34,7 @@ def main():
     P = read_tsv(f"{OUT}/3_ligand_pockets.tsv", text=("comp", "ligand_chain", "ligand_auth", "label_chain", "auth_chain", "residues", "label_seq", "pocket_seq"))
     P = P[P.status == "ok"]
     info = entity_info_cached("rcsb/same_ligand_entity_info", sorted(P.entity.unique()))
-    E = pd.read_csv(ecod.ECOD, sep="\t", skiprows=5, dtype=str, usecols=["uid", "f_id", "pdb", "chain", "seqid_range"])
+    E = pd.read_csv(ecod.ECOD, sep="\t", skiprows=5, dtype=str, keep_default_na=False, usecols=["uid", "f_id", "pdb", "chain", "seqid_range"])
     E["pdb"] = E.pdb.str.upper()
     E = E[E.pdb.isin(set(P.pdb))]
     E["X"] = E.f_id.str.split(".").str[0]

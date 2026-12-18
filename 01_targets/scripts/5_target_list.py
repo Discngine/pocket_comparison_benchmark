@@ -78,7 +78,7 @@ def main():
             except ValueError:
                 pass
         return out
-    E = pd.read_csv(f"{ROOT}/cache/ecod/ecod.latest.domains.txt", sep="\t", skiprows=5, dtype=str, usecols=["f_id", "pdb", "chain", "seqid_range", "x_name", "h_name"])
+    E = pd.read_csv(f"{ROOT}/cache/ecod/ecod.latest.domains.txt", sep="\t", skiprows=5, dtype=str, keep_default_na=False, usecols=["f_id", "pdb", "chain", "seqid_range", "x_name", "h_name"])
     E["pdb"] = E.pdb.str.upper()
     E = E[E.pdb.isin(set(R.ref_pdb.dropna()))]
     f = E.f_id.str.split(".", expand=True)

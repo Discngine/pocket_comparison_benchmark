@@ -8,13 +8,13 @@
 - Two sites are each other's **actives** if they hold the same ligand (identical, or Tanimoto >= 0.9) on unrelated
   proteins (other ECOD X group, no sequence similarity: the rules of the decoys).
 - A site is also taken in the **other structures of its protein**, whatever is bound there ("same site" pockets).
-- The **decoy targets** of a site are the targets unrelated to its protein that do not hold the ligand; their decoy
-  pockets are their ligand pockets.
+- The **decoy targets** of a site are the targets that do not hold the ligand and are unrelated both to its protein
+  and to the proteins of its active sites; their decoy pockets are their ligand pockets.
 The ligands are the drug-like ligands found in the pockets of the 204 targets; the sites are taken anywhere in the PDB.
 
-Result (v4): 2,258 sites on 1,320 proteins (508 sites on 123 targets), 386 ligands; 6,461 ligand-bound pockets and
-230,468 same-site pockets (36,815 entries); 15,563 pairs of active sites; 9,126 decoy pockets of targets.
-Residues per ligand pocket: median 27 (in the sites of the set: 21; decoy pockets: 28).
+Result (v5): 929 sites on 613 proteins (234 sites on 96 targets), 189 ligands; 2,751 ligand-bound pockets and
+69,792 same-site pockets (21,502 entries); 2,992 pairs of active sites; 7,366 decoy pockets of targets.
+Residues per ligand pocket: median 29 (in the sites of the set: 26; decoy pockets: 29).
 
 **Where it sits** (stages run in this order)
 
@@ -29,12 +29,12 @@ Residues per ligand pocket: median 27 (in the sites of the set: 21; decoy pocket
                                 and around the same ligands in           same_ligand_pockets.tsv ...
                                 unrelated proteins
     06_tough_m1/                the published TOUGH-M1 set            -> tough_m1_pockets.tsv, tough_m1_pairs.tsv.gz
-    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1.tsv.gz ... set5.tsv.gz
+    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1, 2, 3, set4_*, set5
                                 decoys
-    Each stage reads only the final files of the stages before it. See ../README.md.
+    Stages are run in this order; a stage reads tables of the stages before it. See ../README.md.
 
-**Run** (from `benchmark_v2/`): `./05_same_ligand_pockets/run.sh <version> [processes]`   (about 50 minutes on 19
-processes, of which 25 for about 24,000 fpocket runs; needs docker; log in `run.log`)
+**Run** (from the repository root): `./05_same_ligand_pockets/run.sh <version> [processes]`   (about 5 minutes on 19
+processes with the stored fpocket results, about 30 minutes without; needs docker; log in `run.log`)
 
 | File | Content |
 |---|---|
@@ -45,15 +45,15 @@ processes, of which 25 for about 24,000 fpocket runs; needs docker; log in `run.
 | `same_ligand_decoy_targets.tsv` | `site`, `decoy_target` |
 | `structures.sha256.tsv`, `same_ligand_pockets.VERSION.txt` | checksums of the structure files (in `../structures/`); version, dated inputs, checksums |
 
-| Step | Script (`scripts/`) | What it does | Result (v3) |
+| Step | Script (`scripts/`) | What it does | Result (v5) |
 |---|---|---|---|
-| 1 | `1_target_ligands.py` | class of every PDB component; the drug-like ligands in the targets' pockets | 8,014 drug-like ligands of targets |
-| 2 | `2_same_ligand_entries.py` | components with Tanimoto >= 0.9 (Morgan radius 3, 2048 bits); all PDB entries holding them | 15,595 entries |
-| 3 | `3_ligand_pockets.py` | the fpocket pocket of every ligand copy (results kept in `cache/fpocket/`) | 26,259 copies; 21,195 usable (interface 2,478; covalent 1,544; quality 334; ligand incomplete 329; modified residue 116; small pocket 88; no fpocket pocket 87; other 88) |
+| 1 | `1_target_ligands.py` | class of every PDB component (`shared_code/ligand_classes.py`); the drug-like ligands in the targets' pockets | 6,675 drug-like ligands of targets |
+| 2 | `2_same_ligand_entries.py` | components with Tanimoto >= 0.9 (Morgan radius 3, 2048 bits); all PDB entries holding them | 10,847 entries |
+| 3 | `3_ligand_pockets.py` | the fpocket pocket of every ligand copy (results kept in `cache/fpocket/`) | 17,810 copies; 14,998 usable (interface 1,397; covalent 800; ligand incomplete 269; quality 197; modified residue 66; other 83) |
 | 4 | `4_pocket_proteins.py` | protein, ECOD group and target of each ligand pocket | |
-| 5 | `5_sites.py` | sites; pairs of sites with the same ligand on different proteins: same ECOD group 16,923; **unrelated 15,563**; not in ECOD 4,624; sequence related 149; decoy targets per site | 10,792 sites, 2,258 in the set |
-| 6 | `6_site_structures.py` | the other PDB entities of each site's protein; site mapped by alignment, identical residues required | 38,400 entries |
-| 7 | `7_site_pockets.py` | the sites in the coordinates (rules and code of stage 2), one chain per conformation of an entry | 324,225 chains; **230,468 pockets** (repeats 83,201; ligand-bound pocket of the site 5,714; not modelled 2,475; other 2,367) |
+| 5 | `5_sites.py` | sites; pairs of sites with the same ligand on different proteins: same ECOD group 4,919; **unrelated 2,992**; not in ECOD 964; sequence related 86; decoy targets per site | 8,020 sites, 929 in the set |
+| 6 | `6_site_structures.py` | the other PDB entities of each site's protein; site mapped by alignment, identical residues required | 22,359 entries |
+| 7 | `7_site_pockets.py` | the sites in the coordinates (rules and code of stage 2), one chain per conformation of an entry | 101,702 chains; **69,792 pockets** (repeats 27,498; ligand-bound pocket of the site 2,344; not modelled 1,092; other 976) |
 | 8 | `8_version_record.py` | version record | |
 
 Rules of a ligand pocket (step 3): entry X-ray / EM / neutron at <= 3.5 A; ligand not on fpocket's list of groups
@@ -63,7 +63,8 @@ counted) and of the polymer residues of the fpocket pocket; at least 10 residues
 most half without full side chain. A decoy pocket of a target must have at least half of its residues in the
 target's benchmark pocket.
 
-Drug-like means: a non-polymer component with at least 10 heavy atoms that is not an additive (ions, solvents,
-buffers, detergents, lipids), not a cofactor (PDBe cofactor list, hemes, flavins, folates and a few more), not a
-nucleoside or nucleotide, and not lipid-like. Small metabolites and dyes are therefore included; the ligands with
-most sites are AKG (184), OGA (55), SAL (37), MTX (35).
+Drug-like means (`shared_code/ligand_classes.py`): a non-polymer component with at least 20 heavy atoms that is not
+an additive (ions, solvents, buffers, detergents, lipids, by component code), not a cofactor (PDBe cofactor list,
+hemes, flavins, folates and a few more), not a nucleoside or nucleotide, and not lipid-like. Stereoisomers count as
+the same ligand (the fingerprint has no chirality). Dyes, natural products and steroid-type detergents above 20
+atoms are included; the ligands with most sites are MTX (35), BB2 (31), 9Z9 (27), QUE (24).

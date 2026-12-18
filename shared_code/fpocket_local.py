@@ -1,6 +1,6 @@
 """Explicit pocket around a ligand, computed locally with fpocket: the pocket definition of the benchmark.
 
-Same command as 3decision (dng-3dec-backend-app, infrastructure/cli/fpocket/config/fpocket_cli.json, "explicit_cif"):
+The command (fpocket's explicit pocket of one ligand, as the 3decision software runs it):
     fpocket -f <entry>.cif -r <residue number>:<residue code>:<chain code> -d -w cif -l 1
 run on the mmCIF file of the RCSB entry (structures/) with the docker image IMAGE below, pinned by digest. The pocket
 residues are the residues of pocket1_env_atm.cif, as 3decision stores them (author chain, author residue number +

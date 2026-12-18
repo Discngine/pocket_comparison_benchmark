@@ -7,7 +7,7 @@ Output: reference_set.tsv   one row per target, four columns:
           chain       author chain of the pocket
           residues    the pocket: author residue numbers (with insertion code), comma separated
         Nothing else is needed to define a target: the later steps derive everything from these four columns and the
-        PDB entry (pipeline/01_reference_pockets.py). A file with these columns from any other source works the same.
+        PDB entry. A file with these columns from any other source works the same.
 
 The pocket is the fpocket explicit pocket of the reference ligand (fpocket_local.py: the command 3decision runs, docker
 image fpocket/fpocket, on the RCSB mmCIF file), polymer residues of the reference chain.

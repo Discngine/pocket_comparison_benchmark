@@ -1,5 +1,5 @@
 version: v1
-written_utc: 2026-12-18T19:43:52Z
+written_utc: 2026-12-18T23:29:48Z
 homolog_pockets.tsv: 30305 pockets, 9708 entries, 1300 proteins, 187 targets
 sequence search: MMseqs2 8cc5ce367b5638c4306c2d7cfc652dd099a4643f, local, E-value <= 1e-30, sensitivity 7.5, no limit on hits
 pdb_seqres.txt.gz: https://files.wwpdb.org/pub/pdb/derived_data/pdb_seqres.txt.gz, file of 2026-12-18, sha256 169b626a45aaa58736c25785efe9b20764b2711edbfcb6f66449398c008f43fd
@@ -7,10 +7,10 @@ pocket mapping: Smith-Waterman BLOSUM62 11/1, target UniProt segment against the
 structure rules: those of 02_same_protein_pockets steps 3 and 4 (imported code)
 made from 01_targets/reference_set.tsv: version v2, sha256 73ac26bad0778521794eaa08e65a0a2687d7bb4ddb46211f4432fa8076d64c7b
 made from 02_same_protein_pockets/same_protein_pockets.tsv: version v1, sha256 9f3b7260b3a65bf7718e3c65fffcf7864650617e8c7ec3f4f242dee5a6300f8c
-made from 03_target_pairs/target_pairs.tsv: version v1, sha256 89ba9886873d604e6777a2c76409169ef783681178d0e5d5588502a1c961205e
+made from 03_target_pairs/target_pairs.tsv: version v2, sha256 d113f0cced215f92cb8f07e851d90a55eed5af317fcac71ea552fc92b8904deb
 04_homolog_pockets/homolog_pockets.tsv sha256: d3c1702d965f6545c8e827e6a0ffd5b10c2b27d6a7adab6662cd1cea36661003
 04_homolog_pockets/structures.sha256.tsv sha256: 84a23fd88f1858ae9c56bcecbcae88f734c6ce791bdbd0c61e59967a08ac3269
-04_homolog_pockets/run.sh sha256: 5d83a7abf7c066410986c48dc2c6dead179d7891f0351dd72f6638b56f5f8d38
+04_homolog_pockets/run.sh sha256: 204c37332edd7acb3292cfad824a69e052e0d820a1919381ad88b893624e809b
 04_homolog_pockets/intermediate/1_sequence_hits.tsv sha256: d447b6469e6c8d9ffbe05ba3d682fc9f75a56640e89073d5d1d954c308215214
 04_homolog_pockets/intermediate/2_homolog_entities.tsv sha256: f3ec1893989eadf06fcacea28b50f1419ac84c61a3190525321bd355bcc96308
 04_homolog_pockets/intermediate/3_pocket_ca.npz sha256: 9b2005354cd1582301b8b1c6bbc07b9fab94479d828c3a3a6271d26d218556e9

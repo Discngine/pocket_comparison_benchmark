@@ -1,7 +1,7 @@
 [project]
-name = "benchmark_set"
+name = "pocket_comparison_benchmark"
 version = "2.0.0"
-description = "Clean rebuild of the pocket comparison benchmark sets (01, 02, 03)"
+description = "Pocket-comparison benchmark: build scripts"
 channels = ["conda-forge", "bioconda"]
 platforms = ["linux-64"]
 

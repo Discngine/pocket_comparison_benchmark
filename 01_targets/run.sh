@@ -1,5 +1,5 @@
 #!/bin/bash
-# Target stage of the benchmark: from DUD-E and ChEMBL to the reference set. Run from benchmark_v2/ (see 01_targets/README.md).
+# Target stage of the benchmark: from DUD-E and ChEMBL to the reference set. Run from the repository root (see 01_targets/README.md).
 # Final output: 01_targets/reference_set.tsv, four columns: accession, pdb, chain, residues (author residue numbers of the pocket),
 #               with its version record 01_targets/reference_set.VERSION.txt.
 # Everything else it writes is intermediate, in 01_targets/intermediate/. The log of the run is 01_targets/run.log.

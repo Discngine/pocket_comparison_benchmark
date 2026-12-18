@@ -3,7 +3,7 @@
 **Builds** `01_targets/reference_set.tsv`: one row per benchmark target with `accession` (UniProt), `pdb` (reference
 structure), `chain` and `residues` (the pocket, author residue numbers). Current version: see `reference_set.VERSION.txt`.
 
-**Run** (from `benchmark_v2/`, needs docker and the pixi environment):
+**Run** (from the repository root, needs docker and the pixi environment):
 
     ./01_targets/run.sh <version> [threads]        e.g. ./01_targets/run.sh v2 12
 
@@ -23,11 +23,11 @@ and the version record (checksums of inputs, scripts and outputs) to `reference_
                                 and around the same ligands in           same_ligand_pockets.tsv ...
                                 unrelated proteins
     06_tough_m1/                the published TOUGH-M1 set            -> tough_m1_pockets.tsv, tough_m1_pairs.tsv.gz
-    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1.tsv.gz ... set5.tsv.gz
+    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1, 2, 3, set4_*, set5
                                 decoys
-    Each stage reads only the final files of the stages before it. See ../README.md.
+    Stages are run in this order; a stage reads tables of the stages before it. See ../README.md.
 
-Step 2 reads only `reference_set.tsv` (and the PDB entries it names).
+Stage 2 reads `reference_set.tsv` and, for the annotation of the targets, `intermediate/5_target_list.csv`.
 
 **What is here**
 

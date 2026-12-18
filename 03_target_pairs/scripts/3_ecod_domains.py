@@ -61,7 +61,7 @@ def main():
     C = read_tsv(f"{ROOT}/02_same_protein_pockets/intermediate/3_pockets_in_structures.tsv", text=("label_chain", "auth_chain", "auth_res", "ligands", "pocket_seq"))
     C = C[C.status.isin(["ok", "ok, partial"])]          # chains of the target whose pocket is the reference pocket
     header = [ln.strip("# \n") for ln in open(ECOD) if ln.startswith("#")][:3]
-    E = pd.read_csv(ECOD, sep="\t", skiprows=5, dtype=str, usecols=["uid", "f_id", "pdb", "chain", "seqid_range", "x_name", "h_name", "t_name"])
+    E = pd.read_csv(ECOD, sep="\t", skiprows=5, dtype=str, keep_default_na=False, usecols=["uid", "f_id", "pdb", "chain", "seqid_range", "x_name", "h_name", "t_name"])
     E["pdb"] = E.pdb.str.upper()
     E = E[E.pdb.isin(set(C.pdb) | set(R.ref_pdb))]
     f = E.f_id.str.split(".", expand=True)

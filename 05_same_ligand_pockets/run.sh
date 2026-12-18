@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stage 5 of the benchmark: pockets around the drug-like ligands of the targets, and around the same ligands in unrelated
 # proteins, grouped into sites (queries, actives and decoy pockets of set 4).
-# Run from benchmark_v2/:  ./05_same_ligand_pockets/run.sh <version> [processes]     (see 05_same_ligand_pockets/README.md)
+# Run from the repository root:  ./05_same_ligand_pockets/run.sh <version> [processes]     (see 05_same_ligand_pockets/README.md)
 # Input: 02_same_protein_pockets/same_protein_pockets.tsv, 03_target_pairs (ECOD groups, sequence statistic).
 # Output: 05_same_ligand_pockets/same_ligand_sites.tsv, same_ligand_pockets.tsv, same_ligand_site_pockets.tsv,
 #         same_ligand_active_sites.tsv, same_ligand_decoy_targets.tsv.

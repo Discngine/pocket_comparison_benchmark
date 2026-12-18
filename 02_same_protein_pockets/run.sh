@@ -1,6 +1,6 @@
 #!/bin/bash
 # Set 1 of the benchmark: for every target, the other PDB structures of the same protein that hold the reference pocket.
-# Run from benchmark_v2/:  ./02_same_protein_pockets/run.sh <version> [processes]     (see 02_same_protein_pockets/README.md)
+# Run from the repository root:  ./02_same_protein_pockets/run.sh <version> [processes]     (see 02_same_protein_pockets/README.md)
 # Input: 01_targets/reference_set.tsv. Output: 02_same_protein_pockets/same_protein_pockets.tsv (+ structures.sha256.tsv, same_protein_pockets.VERSION.txt).
 set -euo pipefail
 VERSION=${1:?usage: ./02_same_protein_pockets/run.sh <version> [processes]}

@@ -13,7 +13,7 @@ of query pockets, each with its **actives** and its **decoys**.
 | 1 | same protein, same conformational cluster | stage 2 |
 | 2 | same protein, other conformational clusters | stage 2 |
 | 3 | other proteins with the same site: related targets and homologs | stages 3, 4 |
-| 4 | same drug-like ligand on an unrelated protein | stage 5 |
+| 4 | same drug-like ligand (>= 20 heavy atoms) on an unrelated protein | stage 5 |
 | 5 | TOUGH-M1 as published | stage 6 |
 
 Vocabulary used everywhere: a **target** is one of the 204 proteins of `01_targets/reference_set.tsv`; a **pocket** is
@@ -24,6 +24,7 @@ pockets); a **site** (stage 5) is one location of a ligand on one protein.
 
     01_targets/ ... 07_benchmark_sets/   the stages, numbered in run order
     shared_code/                         common.py (downloads, sequences, structures, alignment)
+                                         ligand_classes.py (which PDB components are drug-like ligands)
                                          fpocket_local.py (the pocket definition: fpocket explicit pocket, docker)
     inputs/dude_targets.tsv              the only hand-given input
     rebuild_all.sh                       runs the seven stages in order
@@ -58,15 +59,16 @@ All sets are written in `07_benchmark_sets/` and nowhere else. Stages 1 to 6 onl
 
     01 -> 02 -> 03 -> 04 -> 05 -> 06 -> 07
 
-A stage reads only the final files of earlier stages (exception: stage 3 reads two intermediate tables of stage 2).
+A stage reads final tables and some intermediate tables of earlier stages, never of later ones.
 Some stages import code of an earlier stage so that a rule exists once: stages 4 and 5 import stage 2's
 `3_pockets_in_structures.py` and `4_conformations.py` (stage 5 also `2_same_protein_structures.py`); stage 5 imports stage 3's `4_sequence_similarity.py` and
 `3_ecod_domains.py`. Change a rule in the stage that owns it.
+Stage 7 stops if a pair of targets is an active in set 4 and a decoy in sets 1 to 3.
 
 ## Running
 
     pixi install                                   # environment from pixi.lock
-    ./rebuild_all.sh v2 v1 v1 v1 v4 v1 v8 19       # one version label per stage, then the number of processes
+    ./rebuild_all.sh v2 v1 v2 v1 v5 v1 v9 19       # one version label per stage, then the number of processes
 
 Also needed: docker (fpocket image pinned by digest in `shared_code/fpocket_local.py`) for stages 1 and 5, and the
 program `mmseqs` on the PATH for stage 4. With `cache/` and `structures/` in place a rebuild takes about 35 minutes,
@@ -102,7 +104,7 @@ services and the result will differ from the published tables.
 | How is a reference pocket chosen? | `01_targets/scripts/4_select_reference.py` (header) |
 | When is a pocket of another structure accepted? | `02_same_protein_pockets/scripts/3_pockets_in_structures.py` |
 | How are conformational clusters made? | `02_same_protein_pockets/scripts/4_conformations.py` |
-| What makes two targets decoys of each other? | `03_target_pairs/scripts/6_target_pairs.py`, `03_target_pairs/README.md` |
+| What makes two targets decoys of each other? | `03_target_pairs/scripts/7_target_pairs.py`, `03_target_pairs/README.md` |
 | Ligand classes, "same ligand", sites, set-4 decoys | `05_same_ligand_pockets/README.md`, `scripts/1_target_ligands.py`, `scripts/5_sites.py` |
 | How is each set assembled, and its columns? | `07_benchmark_sets/scripts/1_write_sets.py`, `07_benchmark_sets/README.md` |
 | What exactly was used for a published table? | the stage's `*.VERSION.txt` |

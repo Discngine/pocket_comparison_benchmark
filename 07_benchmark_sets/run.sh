@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stage 7 of the benchmark: the five sets, each as queries with their actives and decoys.
-# Run from benchmark_v2/:  ./07_benchmark_sets/run.sh <version>     (see 07_benchmark_sets/README.md; about 1 minute)
+# Run from the repository root:  ./07_benchmark_sets/run.sh <version>     (see 07_benchmark_sets/README.md; about 1 minute)
 # Input: 02_same_protein_pockets/same_protein_pockets.tsv 03_target_pairs/target_pairs.tsv, 04_homolog_pockets/homolog_pockets.tsv,
 #        05_same_ligand_pockets (its final tables), 06_tough_m1/tough_m1_pairs.tsv.gz. Nothing is downloaded.
 set -euo pipefail

@@ -87,13 +87,14 @@ def main():
         dec = pockets_of(rel["decoy"].get(q.target, []))
         hom = homologs.get(q.target, [])
         act[3] = sim + hom
-        if act[3]:
+        if act[3] and dec:
             sets[3] += [(q.pocket, p, "active", "similar target") for p in sim] + [(q.pocket, p, "active", "homolog") for p in hom] + [(q.pocket, p, "decoy", "") for p in dec]
         for n in (1, 2):
-            if act[n]:
+            if act[n] and dec:                               # a query without decoys (no decoy target) is in no set
                 sets[n] += [(q.pocket, p, "active") for p in act[n]] + [(q.pocket, p, "decoy") for p in dec]
         rows.append(dict(query=q.pocket, target=q.target, cluster=q.cluster, cluster_size=int((own.cluster == q.cluster).sum()), complete=q.complete,
-                         set1_actives=len(act[1]), set2_actives=len(act[2]), set3_actives=len(act[3]), set3_from_homologs=len(hom), decoys=len(dec)))
+                         set1_actives=len(act[1]) * bool(dec), set2_actives=len(act[2]) * bool(dec), set3_actives=len(act[3]) * bool(dec),
+                         set3_from_homologs=len(hom) * bool(dec), decoys=len(dec)))       # no decoys: the query is in no set, counts 0
     Q = pd.DataFrame(rows)
     Q.to_csv(f"{HERE}/queries.tsv", sep="\t", index=False)
     print(f"pockets.tsv: {len(P)} pockets of {P.target.nunique()} targets;  queries.tsv: {len(Q)} cluster representatives ({int(Q.complete.sum())} complete pockets)")
@@ -124,6 +125,11 @@ def main():
     D4 = DT.merge(LP[LP.decoy_of != ""][["pocket", "decoy_of"]].rename(columns={"decoy_of": "decoy_target"}), on="decoy_target")[["site", "pocket"]].sort_values(["site", "pocket"])
     D4.to_csv(f"{HERE}/set4_decoys.tsv.gz", sep="\t", index=False, compression={"method": "gzip", "mtime": 0})
     assert not set(zip(A4.site, A4.pocket)) & set(zip(D4.site, D4.pocket))
+    # sets 1-3 and set 4 must not contradict each other: two targets that hold the same ligand in their benchmark pockets
+    # (active sites of each other in set 4) are not decoys of each other in sets 1-3
+    in_pocket = LP[LP.decoy_of != ""].groupby("site").decoy_of.first().to_dict()           # site -> target whose pocket it lies in
+    clash = sorted({(in_pocket[a], in_pocket[b]) for a, b in zip(AS.site, AS.active_site) if a in in_pocket and b in in_pocket and in_pocket[b] in rel["decoy"].get(in_pocket[a], [])})
+    assert not clash, f"active in set 4 and decoy in sets 1-3: {clash[:5]}"
     nq, na, nd = Q4.groupby("site").size(), A4.groupby("site").size(), D4.groupby("site").size().reindex(S4.site, fill_value=0)
     ab = A4[A4.kind == "ligand bound"].groupby("site").size().reindex(S4.site, fill_value=0)
     tq = Q4[Q4.on_target].groupby("site").size()

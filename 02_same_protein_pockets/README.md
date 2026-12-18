@@ -3,7 +3,7 @@
 **Builds** `same_protein_pockets.tsv` (the actives of sets 1 and 2 come from this table): for every target of `01_targets/reference_set.tsv`, the other
 PDB structures of the same protein that hold the reference pocket. No ligand is required in those structures. One row per pocket (PDB entry, chain, pocket residues in author numbering) with its conformational cluster within the target (cut-off 1.0 A) and the cluster representative. `structures.sha256.tsv` lists the structure files used, with checksums.
 
-**Run** (from `benchmark_v2/`): `./02_same_protein_pockets/run.sh <version> [processes]`   (log in `run.log`; about 10 minutes with 19 processes once the structures are downloaded). The outputs are written read-only; `same_protein_pockets.VERSION.txt` records version, time, thresholds, query and download dates, software versions and the checksum of every script, intermediate and output file.
+**Run** (from the repository root): `./02_same_protein_pockets/run.sh <version> [processes]`   (log in `run.log`; about 10 minutes with 19 processes once the structures are downloaded). The outputs are written read-only; `same_protein_pockets.VERSION.txt` records version, time, thresholds, query and download dates, software versions and the checksum of every script, intermediate and output file.
 
 **Where it sits** (stages run in this order)
 
@@ -18,9 +18,9 @@ PDB structures of the same protein that hold the reference pocket. No ligand is 
                                 and around the same ligands in           same_ligand_pockets.tsv ...
                                 unrelated proteins
     06_tough_m1/                the published TOUGH-M1 set            -> tough_m1_pockets.tsv, tough_m1_pairs.tsv.gz
-    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1.tsv.gz ... set5.tsv.gz
+    07_benchmark_sets/          sets 1 to 5: queries, actives,        -> set1, 2, 3, set4_*, set5
                                 decoys
-    Each stage reads only the final files of the stages before it. See ../README.md.
+    Stages are run in this order; a stage reads tables of the stages before it. See ../README.md.
 
 | Step | Script (`scripts/`) | What it does | Output (`intermediate/`) | State |
 |---|---|---|---|---|

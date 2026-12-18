@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stage 4 of the benchmark: pockets of homologous proteins outside the target list (part of the actives of set 3).
-# Run from benchmark_v2/:  ./04_homolog_pockets/run.sh <version> [processes]     (see 04_homolog_pockets/README.md)
+# Run from the repository root:  ./04_homolog_pockets/run.sh <version> [processes]     (see 04_homolog_pockets/README.md)
 # Needs the program mmseqs (MMseqs2) on the PATH.
 # Input: 02_same_protein_pockets/intermediate/1_reference_pockets.tsv. Output: 04_homolog_pockets/homolog_pockets.tsv.
 set -euo pipefail

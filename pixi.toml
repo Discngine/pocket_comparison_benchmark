@@ -1,0 +1,18 @@
+[project]
+name = "benchmark_set"
+version = "2.0.0"
+description = "Clean rebuild of the pocket comparison benchmark sets (01, 02, 03)"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.11.*"
+numpy = "*"
+pandas = "*"
+scipy = "*"
+gemmi = "*"
+requests = "*"
+rdkit = "*"
+usalign = "*"
+matplotlib = "*"
+parasail-python = "*"

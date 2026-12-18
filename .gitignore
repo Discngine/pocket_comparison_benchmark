@@ -1,0 +1,14 @@
+# Heavy data, not in the repository; shipped as a dated archive (see README.md, "To reproduce").
+# cache/: what the databases answered when the benchmark was built, and the stored fpocket results
+# structures/: PDB mmCIF files from RCSB;  structures_tough_m1/: TOUGH-M1 entries converted by stage 6
+/cache/
+/structures/
+/structures_tough_m1/
+# intermediate tables of the stages (one per step), rewritten by every build
+/0*/intermediate/
+# logs of the runs, and the viewers (built from the tables, not part of the build)
+/0*/run.log
+/docs/
+# environment and Python leftovers
+/.pixi
+__pycache__/

@@ -1,0 +1,15 @@
+version: v1
+written_utc: 2026-12-18T19:49:49Z
+source: TOUGH-M1, Govindaraj & Brylinski, BMC Bioinformatics 19:91 (2018), doi:10.7910/DVN/L7H7JJ (CC0); pair lists from the authors' OSF project
+content: 7524 pockets, 1061926 pairs
+cache/tough_m1/TOUGH-M1_dataset.tar.gz sha256: d9c7a872ea3d486023db35fdcedfc845749e49530f00faa55718c70c477cec76
+cache/tough_m1/TOUGH-M1_pocket.list sha256: 57aad20c9a3ab3bcfa72970834282c31616e2bbad45131286e2d0b15c723311b
+cache/tough_m1/TOUGH-M1_positive.list sha256: 04d4be33619ad03becf7d1fa509669db455d2754b3d3c3d1ba6f6dd41331dbb7
+cache/tough_m1/TOUGH-M1_negative.list sha256: 41a8b6501935690176507b0e4ccec83b19cfb23d9b992fc77aaacdf9c815405e
+06_tough_m1/tough_m1_pockets.tsv sha256: c301bcd08b737ae89e775e0a0a64335dfe34eb0c36ed44ad86d54a61a21241bd
+06_tough_m1/tough_m1_pairs.tsv.gz sha256: a944d9e3b62593445bf2abcbdd9ae437eae1e3e9c3847d260e804155262a68ef
+06_tough_m1/structures.sha256.tsv sha256: b017acc9cdf2410a0b325a6fe7a72f233a49aff26854c62de220c97e2575986d
+06_tough_m1/run.sh sha256: b04be9451a1443d0739652ffb29b2eb3744c40eff870ec9449ef568fe9170bb7
+06_tough_m1/intermediate/1_pocket_check.tsv sha256: fe6f158ad59a2ee376d0336aa9d491b8436d8b2fe0d626ebe02a4a9ec7ce8c2e
+06_tough_m1/scripts/1_convert.py sha256: f7cc265fc7c1f62782cb94b691e4ab04d3b56df987a7e78e254d7999e7d4e0b2
+06_tough_m1/scripts/2_version_record.py sha256: 91234cc56a2882eb7abdd12c8581bc9e685728a5a26c81cf8a5edb08f4b411f0

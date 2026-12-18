@@ -1,0 +1,29 @@
+version: v1
+written_utc: 2026-12-18T19:43:07Z
+target_pairs.tsv sha256: 89ba9886873d604e6777a2c76409169ef783681178d0e5d5588502a1c961205e
+target_pairs.tsv content: 41412 ordered pairs of 204 targets; unordered: decoy 14767, excluded 3944, similar 1995
+starts from 01_targets/reference_set.tsv sha256: 73ac26bad0778521794eaa08e65a0a2687d7bb4ddb46211f4432fa8076d64c7b
+and 02_same_protein_pockets/same_protein_pockets.tsv sha256: 9f3b7260b3a65bf7718e3c65fffcf7864650617e8c7ec3f4f242dee5a6300f8c
+ChEMBL actives: target types ('SINGLE PROTEIN', 'PROTEIN FAMILY', 'SELECTIVITY GROUP'); binding assays; types ('IC50', 'Kd', 'Ki', 'Potency', 'XC50', 'EC50', 'AC50'); relation '='; pChEMBL >= 5; assay confidence (6, 7, 8, 9)
+ChEMBL downloads (cache/chembl/actives): 367 activity files, 2026-12-16 to 2026-12-16; service release when this record was written: ChEMBL_37 (2026-05-01)
+shared ligand: Tanimoto >= 0.9, Morgan radius 3, 2048 bits
+ECOD: Version: v296; Generated: 2026-12-10 11:55:10; file sha256 3ff5cee30f1206be9f3ae6ff0ad73579dd52118f136fe09bf0708e5ff689149e; level: X group
+sequence-related: Smith-Waterman BLOSUM62 11/1; E-value <= 0.001 with lambda 0.267, K 0.041, database 2e+08 residues
+same site: US-align on the residues within 20.0 A of the pocket; pocket CA within 4.0 A; both fractions >= 0.5
+software: python 3.11.18; numpy 2.4.6; scipy 1.17.1; pandas 3.1.1; gemmi 0.7.5; parasail 1.3.4; rdkit 2026.09.2; * US-align (Version 20241108)                                      *
+03_target_pairs/scripts/1_chembl_actives.py sha256: 52b76ba39e794cd8c0b4b8180ead99fd8ec2cd32140209eb7855d3f65f53b69a
+03_target_pairs/scripts/2_shared_ligands.py sha256: 28f18a2e87f16e6f8c3397a17037d823d8313cdb6a068a988a0eb12e4baa3d74
+03_target_pairs/scripts/3_ecod_domains.py sha256: d73afee5eea8810a94f5ab267ab0e2cd7b6506f558608989697ceb6563c4eb5c
+03_target_pairs/scripts/4_sequence_similarity.py sha256: e1e39683118e88437b4c3f913d208ade71dffe2ee45a82b3c9b6a32b7efa4acd
+03_target_pairs/scripts/5_site_correspondence.py sha256: 4ef630372ad551ac5e5c5e5ee5dc8edac94abaeb42b0c3cdbf59bb79a8631090
+03_target_pairs/scripts/6_target_pairs.py sha256: 197bbaea78c09a09e9997b0e22192cf4ec264385f0a21d7730d45ff9f5c4ef61
+03_target_pairs/scripts/7_version_record.py sha256: 2a9bbafb18121d0c181f8217036883050280fcc302ea79036fb51ca5a2f5a045
+shared_code/common.py sha256: c4afec712ee36d0a025fb209e734330a25f8af45b0e238b4f3a531c52bf3339b
+03_target_pairs/run.sh sha256: bc2353242f749cb1de95adf0a8d0a784f2ded6aaea5193233b431a41b5315b23
+03_target_pairs/intermediate/1_chembl_actives.tsv sha256: daa24c8ffc8b9f63d51f68ad5a997a48d9560c150e20eeb465088590be0931ec
+03_target_pairs/intermediate/1_chembl_targets.tsv sha256: ee5f3682ee1f0097bb3be4f5ab3644bfc1aba2c9100ba1bb8e8b816e8c6890e0
+03_target_pairs/intermediate/2_shared_ligands.tsv sha256: b269c99d816f34c5413cb5fd49f5c65086468a368bfca6fd05f2a0b14f6b6a89
+03_target_pairs/intermediate/3_ecod_domains.tsv sha256: 3661499e10b71671548f513794fe4041cf6e51dec2bf185ca00dda8675e7ed7d
+03_target_pairs/intermediate/4_sequence_similarity.tsv sha256: 00ee87533a61a7a73aa22af0b6fce180a9dd68e5911d383945124f6722f30eaf
+03_target_pairs/intermediate/5_site_correspondence.tsv sha256: e44d3b9a96c5d9f764b833966f6cd9ee9af07798235ba820fd801a5b38cff91b
+03_target_pairs/intermediate/5_superpositions.npz sha256: afa17cb3ba528a57cafe412a08aeededfdb9ce77c1647865a9e8d53f915926f9
